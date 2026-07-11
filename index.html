@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación de Boda</title>
+<audio id="musica" controls autoplay>
+  <source src="Te Amo (Eu Te Amo).mp3" type="audio/mpeg">
+</audio>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aoboshi+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+
+    width:100%;
+    height:100dvh;
+
+    margin:0;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:#faf8f4;
+
+}
+body{
+    perspective:2200px;
+    overflow:hidden;
+}
+
+#portada{
+    position:fixed;
+    inset:0;
+    z-index:10;
+
+    opacity:0;
+
+    transform-origin:left center;
+    transform-style:preserve-3d;
+
+    transition:
+        opacity .4s ease,
+        transform 1.7s cubic-bezier(.22,.82,.17,1),
+        box-shadow 1.7s ease;
+
+    box-shadow:0 0 0 rgba(0,0,0,0);
+}
+
+#portada::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to right,
+        rgba(0,0,0,.35),
+        transparent 30%,
+        transparent 70%,
+        rgba(255,255,255,.15)
+    );
+    opacity:0;
+    transition:opacity 1.7s;
+    pointer-events:none;
+}
+
+#portada.abierta{
+
+    transform:
+        rotateY(-180deg);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    box-shadow:none;
+
+    pointer-events:none;
+
+    transition:
+        transform 1.25s cubic-bezier(.22,.82,.17,1),
+        opacity .35s linear 1.05s,
+        visibility 0s linear 1.35s;
+
+}
+
+#portada.abierta::after{
+    opacity:1;
+}
+#portada img{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+}
+@keyframes zoomLento{
+ from{transform:scale(1)}
+ to{transform:scale(1.05)}
+}
+
+.destellos{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.destellos span{
+ position:absolute;width:4px;height:4px;border-radius:50%;
+ background:#f4d58d;opacity:0;animation:flotar 8s linear infinite;
+}
+.destellos span:nth-child(1){left:10%;top:95%;animation-delay:0s}
+.destellos span:nth-child(2){left:20%;top:92%;animation-delay:1s}
+.destellos span:nth-child(3){left:30%;top:88%;animation-delay:2s}
+.destellos span:nth-child(4){left:40%;top:94%;animation-delay:3s}
+.destellos span:nth-child(5){left:50%;top:90%;animation-delay:4s}
+.destellos span:nth-child(6){left:60%;top:93%;animation-delay:5s}
+.destellos span:nth-child(7){left:70%;top:89%;animation-delay:6s}
+.destellos span:nth-child(8){left:80%;top:95%;animation-delay:7s}
+.destellos span:nth-child(9){left:15%;top:82%;animation-delay:2s}
+.destellos span:nth-child(10){left:85%;top:80%;animation-delay:4s}
+.destellos span:nth-child(11){left:35%;top:78%;animation-delay:6s}
+.destellos span:nth-child(12){left:65%;top:76%;animation-delay:1s}
+
+@keyframes flotar{
+ 0%{opacity:0;transform:translateY(0)}
+ 20%{opacity:.8}
+ 80%{opacity:.8}
+ 100%{opacity:0;transform:translateY(-250px)}
+}
+
+.sello-btn{
+ position:absolute;
+ width:120px;height:120px;
+ left:50%;top:90%;
+ transform:translate(-50%,-50%);
+ border-radius:100%;
+ cursor:pointer;z-index:20;
+ -webkit-tap-highlight-color: transparent;
+}
+
+.indicacion{
+  font-family: "Aoboshi One", serif;
+ position:absolute;
+ left:50%;top:80.5%;
+ transform:translateX(-50%);
+ color:white;
+ text-shadow:0 2px 8px rgba(0,0,0,.45);
+ animation:respirar 2.5s ease-in-out infinite;
+ z-index:21;
+ white-space:nowrap;
+}
+@keyframes respirar{
+ 0%{opacity:.4}
+ 50%{opacity:1}
+ 100%{opacity:.4}
+}
+
+#carta{
+
+    position:fixed;
+    inset:0;
+
+    background:#faf8f4;
+
+    z-index:1;
+
+    opacity:0;
+
+    transform:scale(.98);
+
+    transition:
+        opacity .8s ease .45s,
+        transform .8s ease .45s;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+}
+.imagen-carta{
+
+    width:100%;
+
+    height:auto;
+
+    display:block;
+
+}
+
+.invitacion{
+
+    position:relative;
+
+    width:100%;
+
+}
+
+.imagen-carta{
+
+    width:100%;
+
+    display:block;
+
+}
+
+
+#contador{
+
+    position:absolute;
+
+    top:52%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    display:flex;
+
+    justify-content:space-evenly;
+
+    text-align:center;
+
+}
+
+
+
+.tiempo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.tiempo span{
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#444;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.tiempo small{
+
+    margin-top:6px;
+
+    font-size:12px;
+
+    color:#6d6d6d;
+
+    letter-spacing:1px;
+
+}
+
+#carta.visible{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+.contenido{
+ max-width:700px;
+ margin:auto;
+ padding:60px 25px 100px;
+ text-align:center;
+ position:relative;
+}
+
+.flor{
+ position:absolute;
+ font-size:42px;
+ opacity:.25;
+}
+.f1{top:10px;left:10px}
+.f2{top:10px;right:10px;transform:scaleX(-1)}
+.f3{bottom:10px;left:10px}
+.f4{bottom:10px;right:10px;transform:scaleX(-1)}
+
+.nombres{
+ font-family:'Great Vibes',cursive;
+ font-size:72px;
+ color:#7b7650;
+ margin-top:30px;
+}
+.fecha{
+ font-size:24px;
+ color:#666;
+ margin:20px 0 50px;
+}
+.bloque{margin-bottom:40px}
+.bloque h2{color:#7b7650;margin-bottom:10px}
+.bloque p{line-height:1.8;color:#555}
+
+.whatsapp{
+ display:inline-block;
+ padding:14px 28px;
+ border-radius:50px;
+ text-decoration:none;
+ color:#fff;
+ background:#25D366;
+ margin-top:20px;
+}
+
+@media(max-width:480px){
+ .nombres{font-size:56px}
+ .sello-btn{width:110px;height:110px}
+ .indicacion{font-size:140%}
+}
+
+#overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(6px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+
+#overlay.activo{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+#modal{
+
+    position:fixed;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%) scale(.8);
+
+    width:88%;
+
+    max-width:360px;
+
+    background:white;
+
+    border-radius:26px;
+
+    padding:28px;
+
+    box-shadow:
+
+    0 25px 80px rgba(0,0,0,.25);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:1000;
+
+}
+
+#modal.activo{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translate(-50%,-50%) scale(1);
+
+}
+
+#cerrarModal{
+
+    position:absolute;
+
+    right:18px;
+
+    top:15px;
+
+    width:34px;
+
+    height:34px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f1f1f1;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+#cerrarModal:hover{
+
+    background:#ddd;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+.calendario{
+
+    font-family: "Aoboshi One", serif;
+
+    text-align:center;
+
+}
+
+.calendario h2{
+
+    margin:0;
+
+    color:#3f6d54;
+
+    letter-spacing:3px;
+
+}
+
+.anio{
+
+    color:#888;
+
+    display:block;
+
+    margin-bottom:22px;
+
+}
+
+.diasSemana,
+.diasMes{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    gap:10px;
+
+}
+
+.diasSemana span{
+
+    font-weight:700;
+
+    color:#777;
+
+    margin-left:10%;
+
+}
+
+.diasMes span{
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    border-radius:50%;
+
+}
+
+#diaBoda{
+
+    background:#c6a55b;
+
+    color:white;
+
+    font-weight:bold;
+
+    transform:scale(0);
+
+}
+
+#diaBoda.pop{
+
+    animation:pop .5s forwards;
+
+}
+
+@keyframes pop{
+
+0%{
+
+transform:scale(0);
+
+}
+
+60%{
+
+transform:scale(1.25);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+#mensajeBoda{
+
+    opacity:0;
+
+    margin-top:25px;
+
+    color:#3f6d54;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    transition:.6s;
+
+}
+
+#mensajeBoda.mostrar{
+
+    opacity:1;
+
+}
+
+#zonas{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:300;
+
+}
+
+#zonas button,
+#zonas a{
+
+    position:absolute;
+
+    background:transparent;
+
+    border:none;
+
+    cursor:pointer;
+}
+
+/* FECHA */
+
+#btnFecha{
+
+    left:16.5%;
+
+    top:27%;
+
+    width:20%;
+
+    height:9%;
+
+    border-radius: 30%;
+
+    -webkit-tap-highlight-color: transparent;
+
+    box-shadow:0px 0px 5px 2px rgba(220,161,93,.30);
+
+    animation:palpitar 2.8s infinite;
+
+}
+
+/* HORA */
+
+#btnHora{
+
+    left:40.5%;
+
+    top:27%;
+
+    width:20%;
+
+    height:9%;
+
+    border-radius: 30%;
+
+    -webkit-tap-highlight-color: transparent;
+    
+    box-shadow:0px 0px 5px 2px rgba(220,161,93,.30);
+
+    animation:palpitar 2.8s infinite .4s;
+
+}
+
+/* LUGAR */
+
+#btnLugar{
+
+    left:64.5%;
+
+    top:27%;
+
+    width:20%;
+
+    height:9%;
+
+    border-radius: 30%;
+
+    -webkit-tap-highlight-color: transparent;
+
+    box-shadow:0px 0px 5px 2px rgba(220,161,93,.30);
+
+    animation:palpitar 2.8s infinite .8s;
+
+}
+
+/* CONFIRMAR */
+
+#btnConfirmar{
+
+    left:30%;
+
+    top:83.4%;
+
+    width:40%;
+
+    height:3.3%;
+
+    -webkit-tap-highlight-color: transparent;
+
+
+
+}
+
+/*====================*/
+/* RELOJ */
+/*====================*/
+
+.horaModal{
+
+    text-align:center;
+
+}
+
+.horaModal h2{
+
+    color:#3f6d54;
+
+    margin-bottom:30px;
+
+}
+
+.reloj{
+
+    position:relative;
+
+    width:180px;
+
+    height:180px;
+
+    margin:auto;
+
+    border:8px solid #c6a55b;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.15);
+
+}
+
+/* Centro */
+
+.centro{
+
+    position:absolute;
+
+    width:14px;
+
+    height:14px;
+
+    background:#c6a55b;
+
+    border-radius:50%;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+}
+
+/* Agujas */
+
+.aguja{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:50%;
+
+    transform-origin:bottom;
+
+    border-radius:10px;
+
+}
+
+.hora{
+
+    width:6px;
+
+    height:48px;
+
+    background:#3f6d54;
+
+    transform:translateX(-50%) rotate(150deg);
+
+}
+
+.minuto{
+
+    width:4px;
+
+    height:70px;
+
+    background:#c6a55b;
+
+    transform:translateX(-50%) rotate(0deg);
+
+}
+
+.horaModal h3{
+
+    margin-top:30px;
+
+    color:#3f6d54;
+
+    font-size:30px;
+
+}
+
+.horaModal p{
+
+    margin-top:12px;
+
+    color:#666;
+
+}
+
+.itinerario{
+
+    margin-top:28px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    text-align:center;
+}
+
+.evento{
+
+    font-family: "Aoboshi One", serif;
+
+    display:grid;
+
+    margin-left:-3%;
+
+    grid-template-columns:100px 20px 120px;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:5% 53% 5% 53%;
+
+    background:#f8f8f8;
+
+    border-radius:14px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.20);
+
+}
+
+.separador{
+
+    font-family: "Aoboshi One", serif;
+
+    margin-left:50%;
+
+    text-align:center;
+
+    color:#c6a55b;
+
+    font-size:22px;
+
+    font-weight:300;
+
+}
+
+.descripcionEvento{
+
+    text-align:left;
+
+    color:#666;
+
+    font-size:17px;
+
+}
+
+.horaEvento{
+
+    font-family: "Aoboshi One", serif;
+
+    margin-right:20%;
+
+    text-align:right;
+
+    color:#3f6d54;
+
+    font-weight:bold;
+
+    font-size:17px;
+
+}
+
+.descripcionEvento{
+
+    margin-left:25%;
+
+    color:#666;
+
+    font-size:18px;
+
+    text-align:left;
+
+}
+
+/*==============================*/
+/* UBICACIÓN */
+/*==============================*/
+
+.lugarModal{
+
+    font-family: "Aoboshi One", serif;
+
+    text-align:center;
+
+}
+
+.lugarModal h2{
+
+    font-family: "Aoboshi One", serif;
+
+    margin:0;
+
+    color:#3f6d54;
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+.lugarModal h3{
+
+    font-family: "Aoboshi One", serif;
+
+    margin-top:10px;
+
+    margin-bottom:22px;
+
+    color:#777;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    line-height:1.4;
+
+}
+
+.lugarModal iframe{
+
+    width:100%;
+
+    height:280px;
+
+    border:none;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+
+}
+
+.btnMapa{
+
+    font-family: "Aoboshi One", serif;
+
+    display:block;
+
+    margin-top:24px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    background:#3f6d54;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.btnMapa:hover{
+
+    transform:scale(1.03);
+
+    background:#2f5642;
+
+}
+
+/*========================================*/
+/* ANIMACIÓN BOTONES */
+/*========================================*/
+
+@keyframes palpitar{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    15%{
+
+        transform:scale(1.06);
+
+    }
+
+    30%{
+
+        transform:scale(1);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div id="portada">
+    <img src="portada.png" alt="Invitación">
+    <div class="destellos">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div id="sello" class="sello-btn" onclick="abrirCarta()"></div>
+
+    <div class="indicacion">Toca el sello para abrir</div>
+</div>
+
+<div id="carta">
+
+    <div class="invitacion">
+
+        <img src="Diana__Andrey_1.png" class="imagen-carta">
+        <div id="zonas">
+
+    <button id="btnFecha"></button>
+
+    <button id="btnHora"></button>
+
+    <button id="btnLugar"></button>
+
+    <a href="formulario.html" id="btnConfirmar"></a>
+
+</div>
+
+        <div id="contador">
+
+            <div class="tiempo">
+    <span id="dias">000</span>
+    <small>DÍAS</small>
+</div>
+
+<div class="tiempo">
+    <span id="horas">00</span>
+    <small>HORAS</small>
+</div>
+
+<div class="tiempo">
+    <span id="minutos">00</span>
+    <small>MIN</small>
+</div>
+
+<div class="tiempo">
+    <span id="segundos">00</span>
+    <small>SEG</small>
+</div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<div id="overlay"></div>
+
+<div id="modal">
+
+    <button id="cerrarModal">✕</button>
+
+    <div id="contenidoModal"></div>
+
+</div>
+
+<script>
+
+const audio = document.getElementById("musica");
+
+document.addEventListener("click", () => {
+    audio.play();
+}, { once: true });
+
+function abrirCarta(){
+
+    const sello=document.getElementById("sello");
+    const portada=document.getElementById("portada");
+    const carta=document.getElementById("carta");
+
+    sello.style.transform="translate(-50%,-50%) scale(.82)";
+
+    setTimeout(()=>{
+
+        carta.classList.add("visible");
+
+        portada.classList.add("abierta");
+
+        setTimeout(()=>{
+
+            portada.style.display="none";
+
+        },1400);
+
+    },180);
+
+}
+
+
+// =======================
+// CUENTA REGRESIVA
+// =======================
+
+const fechaBoda = new Date("2026-09-26T17:00:00").getTime();
+
+function actualizarCuenta(){
+
+    const ahora = new Date().getTime();
+
+    const diferencia = fechaBoda - ahora;
+
+    if(diferencia <= 0){
+
+        document.getElementById("dias").textContent="000";
+        document.getElementById("horas").textContent="00";
+        document.getElementById("minutos").textContent="00";
+        document.getElementById("segundos").textContent="00";
+
+        return;
+    }
+
+    const dias=Math.floor(diferencia/(1000*60*60*24));
+
+    const horas=Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+
+    const minutos=Math.floor((diferencia%(1000*60*60))/(1000*60));
+
+    const segundos=Math.floor((diferencia%(1000*60))/1000);
+
+    document.getElementById("dias").textContent=dias;
+    document.getElementById("horas").textContent=String(horas).padStart(2,"0");
+    document.getElementById("minutos").textContent=String(minutos).padStart(2,"0");
+    document.getElementById("segundos").textContent=String(segundos).padStart(2,"0");
+
+}
+
+actualizarCuenta();
+
+setInterval(actualizarCuenta,1000);
+
+
+// =======================
+// MOSTRAR LA PORTADA CUANDO TODO HAYA CARGADO
+// =======================
+
+window.addEventListener("load", () => {
+
+    document.getElementById("portada").style.opacity = "1";
+
+});
+
+const overlay=document.getElementById("overlay");
+
+const modal=document.getElementById("modal");
+
+const contenido=document.getElementById("contenidoModal");
+
+function abrirModal(html){
+
+    contenido.innerHTML=html;
+
+    overlay.classList.add("activo");
+
+    modal.classList.add("activo");
+
+}
+
+function mostrarCalendario(){
+
+abrirModal(`
+
+<div class="calendario">
+
+    <h2>SEPTIEMBRE</h2>
+
+    <span class="anio">2026</span>
+
+    <div class="diasSemana">
+
+        <span>L</span>
+        <span>M</span>
+        <span>M</span>
+        <span>J</span>
+        <span>V</span>
+        <span>S</span>
+        <span>D</span>
+
+    </div>
+
+    <div class="diasMes">
+
+        <span></span>
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+        <span>6</span>
+
+        <span>7</span>
+        <span>8</span>
+        <span>9</span>
+        <span>10</span>
+        <span>11</span>
+        <span>12</span>
+        <span>13</span>
+
+        <span>14</span>
+        <span>15</span>
+        <span>16</span>
+        <span>17</span>
+        <span>18</span>
+        <span>19</span>
+        <span>20</span>
+
+        <span>21</span>
+        <span>22</span>
+        <span>23</span>
+        <span>24</span>
+        <span>25</span>
+
+        <span id="diaBoda">26</span>
+
+        <span>27</span>
+
+        <span>28</span>
+        <span>29</span>
+        <span>30</span>
+
+    </div>
+
+    <p id="mensajeBoda">
+
+        
+
+    </p>
+
+</div>
+
+`);
+
+setTimeout(()=>{
+
+    document.getElementById("diaBoda").classList.add("pop");
+
+    document.getElementById("mensajeBoda").classList.add("mostrar");
+
+},450);
+
+}
+
+function mostrarHora(){
+
+    abrirModal(`
+
+    <div class="horaModal">
+
+        <h2 style="font-family: 'Aoboshi One', serif;">Itinerario del Evento</h2>
+
+        <div class="reloj">
+
+            <div class="centro"></div>
+
+            <div class="aguja hora"></div>
+
+            <div class="aguja minuto"></div>
+
+        </div>
+
+        <div class="itinerario">
+
+            <div class="evento">
+
+    <span class="horaEvento">5:00 PM</span>
+
+    <span class="separador">|</span>
+
+    <span class="descripcionEvento">Ceremonia</span>
+
+</div>
+
+            <div class="evento">
+                <span class="horaEvento">6:00 PM</span>
+                <span class="separador">|</span>
+                <span class="descripcionEvento">Brindis</span>
+            </div>
+
+            <div class="evento">
+                <span class="horaEvento">7:00 PM</span>
+                <span class="separador">|</span>
+                <span class="descripcionEvento">Cena</span>
+            </div>
+
+            <div class="evento">
+                <span class="horaEvento">8:00 PM</span>
+                <span class="separador">|</span>
+                <span class="descripcionEvento">Pool Party</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    `);
+
+}
+
+function mostrarLugar(){
+
+    abrirModal(`
+
+        <div class="lugarModal">
+
+            <h2>Chinauta</h2>
+
+            <h3>40, Fusagasugá, Cundinamarca</h3>
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127321.19480814629!2d-74.5276165!3d4.2615568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f1f8948b30f39%3A0xaa40dc77660b624c!2sHacienda%20el%20Ponke!5e0!3m2!1ses-419!2sco!4v1783049166836!5m2!1ses-419!2sco"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+            <a
+                class="btnMapa"
+                target="_blank"
+                href="https://maps.google.com/?q=Hacienda+el+Ponke+Chinauta">
+
+                Abrir en Google Maps
+
+            </a>
+
+        </div>
+
+    `);
+
+}
+
+function cerrarModal(){
+
+    overlay.classList.remove("activo");
+
+    modal.classList.remove("activo");
+
+}
+
+document.getElementById("cerrarModal").onclick=cerrarModal;
+
+overlay.onclick=cerrarModal;
+
+document.getElementById("btnFecha").onclick = mostrarCalendario;
+
+document.getElementById("btnHora").onclick = mostrarHora;
+
+document.getElementById("btnLugar").onclick = mostrarLugar;
+
+</script>
+
+</body>
+</html>
